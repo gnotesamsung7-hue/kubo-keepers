@@ -15,24 +15,24 @@ android {
         versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
     }
 
-    // Fixed key: every build is signed the same way, so updates install
-    // without uninstalling (and your levels, gems and research are kept).
+    // Same key on every build, so updates install over the old app and keep your progress.
+    // The key and its passwords come from GitHub Secrets at build time; they are never in the repo.
     signingConfigs {
-        fixed {
-            storeFile file('kubokeepers.keystore')
-            storePassword 'kubokeepers'
-            keyAlias 'kubokeepers'
-            keyPassword 'kubokeepers'
+        release {
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
         }
     }
 
     buildTypes {
-        debug {
-            signingConfig signingConfigs.fixed
-        }
         release {
             minifyEnabled false
-            signingConfig signingConfigs.fixed
+            signingConfig signingConfigs.release
         }
     }
 

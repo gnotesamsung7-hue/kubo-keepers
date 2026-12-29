@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubo Keepers – QR card</title>
+<style>
+@font-face{ font-family:"Bungee"; src:url("fonts/Bungee-Regular.ttf") format("truetype"); }
+@font-face{ font-family:"Figtree"; src:url("fonts/Figtree.ttf") format("truetype"); font-weight:300 900; }
+@page{ size:A6 portrait; margin:0; }
+body{ margin:0; background:#EEF1F6; font-family:"Figtree",system-ui,sans-serif; color:#1B1F3B; display:flex; flex-direction:column; align-items:center; gap:16px; padding:24px; }
+.card{ width:105mm; height:148mm; box-sizing:border-box; background:#fff; border:3px solid #1B1F3B; border-radius:6mm; padding:8mm; display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; }
+h1{ font-family:"Bungee",Impact,sans-serif; font-weight:400; font-size:30pt; line-height:.95; margin:0; color:#F2B134; -webkit-text-stroke:1.5px #1B1F3B; text-shadow:2px 2px 0 #1B1F3B; }
+.sub{ font-size:11pt; margin:2mm 0 0; }
+#qr{ width:62mm; height:62mm; } #qr img,#qr canvas{ width:100% !important; height:auto !important; image-rendering:pixelated; }
+.how{ font-size:10pt; line-height:1.35; margin:0; }
+.ver{ font-size:9pt; color:#5B6075; }
+button{ font:inherit; font-weight:800; padding:.6em 1.2em; border:3px solid #1B1F3B; border-radius:12px; background:#F2B134; cursor:pointer; }
+@media print{ body{ background:#fff; padding:0; } button{ display:none; } .card{ border-radius:0; } }
+</style></head><body>
+<div class="card">
+  <div><h1>Kubo<br>Keepers</h1><p class="sub">3D co-op tower defense for Android</p></div>
+  <div id="qr"></div>
+  <p class="how">Scan with your phone camera.<br>Allow the install when Android asks.</p>
+  <p class="ver">Version 1.1.0 · always downloads the newest version</p>
+</div>
+<button onclick="print()">Print this card</button>
+<script src="qrcode.min.js"></script>
+<script>new QRCode(document.getElementById('qr'),{text:'https://github.com/gnotesamsung7-hue/kubo-keepers/releases/latest/download/kubo-keepers.apk',width:600,height:600,correctLevel:QRCode.CorrectLevel.M});</script>
+</body></html>

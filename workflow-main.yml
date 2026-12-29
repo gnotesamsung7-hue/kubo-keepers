@@ -25,6 +25,16 @@ jobs:
           mkdir -p app/src/main/assets/www
           cp -r docs/. app/src/main/assets/www/
 
+      - name: Get the signing key from GitHub Secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::The KEYSTORE_BASE64 secret is missing. Add it under Settings > Secrets and variables > Actions (see NOTES.md)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -34,20 +44,29 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK
-        run: gradle assembleDebug --no-daemon
+      - name: Build signed APK
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk kubo-keepers.apk
+        run: cp app/build/outputs/apk/release/app-release.apk kubo-keepers.apk
+
+      - name: Remove the key from the build machine
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
 
       - uses: actions/upload-artifact@v4
         with:
           name: kubo-keepers-apk
           path: kubo-keepers.apk
 
-      - name: Publish to the apk-latest release
+      - name: Publish to the apk-latest release (the QR code points here)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete apk-latest --yes --cleanup-tag || true
-          gh release create apk-latest kubo-keepers.apk --target "$GITHUB_SHA" --title "Latest APK" --notes "Built from $GITHUB_SHA"
+          gh release create apk-latest kubo-keepers.apk --target "$GITHUB_SHA" --latest --title "Latest APK" --notes "Built from $GITHUB_SHA"
