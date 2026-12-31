@@ -27,12 +27,14 @@ There are two versions. In **Gubat**, forest guardians protect little sproutling
 1. Pick **Gubat** or **Sahod edition**.
 2. Tap **Play solo**.
 3. Pick a level. New levels open as you win.
-4. Walk to an empty spot and tap **Build** (computer: press Space).
+4. Walk to an empty spot and tap **Build**. On a computer, click the spot instead. You walk there and the tower menu opens.
 5. Pick a tower. On a computer, press 1 to 6.
 6. Stop the monsters before they reach the hut. If too many get through, you lose the level.
 
 ### Control the game on a computer
-- **WASD** or the arrow keys: walk.
+- **Click** the ground: walk there.
+- **Click** an empty spot or a tower: walk to it. The tower menu opens when you arrive.
+- **WASD** or the arrow keys: walk. Pressing a key stops a click-walk.
 - **Space**: build, or open the tower menu.
 - **Q**: fly the drone. Move the mouse to turn. Click to fire. Press Q again to land.
 - **Mouse wheel**: zoom in and out.
@@ -44,6 +46,14 @@ There are two versions. In **Gubat**, forest guardians protect little sproutling
 - Tap **Build** to build or open the tower menu.
 - Tap the drone button to fly. Use **Fire**, **Up** and **Down**. Tap **Land** to come back.
 - Tap **Menu**, then **Controls** to see every button.
+
+### Play the endless level
+1. Tap **Play solo**, then the **Endless** tab.
+2. Tap the **∞** button.
+3. The waves never stop. Each wave is a bit tougher, and every 10th wave has a boss.
+4. You get 1 gem for every 5 waves you reach. Your best wave is saved.
+
+You can play it with a friend too. The host picks **Endless** after you connect.
 
 ### Upgrade a tower
 1. Stand next to a tower and tap **Build**.
@@ -104,4 +114,4 @@ Tap **Settings** to change the sound, volume, effects and colors.
 - If the game feels slow, set **Effects** to **Lite** or **Off**.
 
 ## Version
-Version 1.1.0 · 29 December 2026
+Version 1.2.0 · 31 December 2026

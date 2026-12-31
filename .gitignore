@@ -1,0 +1,12 @@
+.gradle/
+build/
+app/build/
+local.properties
+app/src/main/assets/www/
+*.apk
+# secrets never go in this public repo
+*.jks
+*.keystore
+.env
+secrets*
+KEYSTORE_BASE64*
