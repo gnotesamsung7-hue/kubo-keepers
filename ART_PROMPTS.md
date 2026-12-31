@@ -1,4 +1,4 @@
-# Kubo Keepers – art prompts (v1.1.0)
+# Kubo Keepers – art prompts (v1.2.0)
 
 Prompts for **Gemini** (gemini.google.com). They are the same prompts as the **Art prompts** screen in the game.
 
@@ -359,7 +359,15 @@ File: `art/orig/glowcaves-ground.png` · Size: 1024 × 1024
 Create an image. Seamless top-down ground texture for the Glowcaves stage: dark violet cave floor with glowing mushrooms and a purple stone path. Style: smooth stylized 3D game asset with soft rounded shapes and clear details, soft hand-painted colors, cozy forest-fantasy mood, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out, soft studio lighting. Format: square 1:1 seamless tileable texture, 1024 × 1024, seen straight from above. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 45. Firefly Drone (Drone)
+### 45. Endless Wilds key art (Key art)
+
+File: `art/orig/endless-wilds-key-art.png` · Size: 1920 × 1080
+
+```
+Create an image. Wide key art for the endless mode of a cozy co-op 3D tower defense game: a small round thatched hut on a glowing hill at dusk, an endless winding path of cute creeps stretching to the far horizon, two small forest guardians standing ready beside their towers, warm lantern light against a deep blue sky. Cinematic, colorful, smooth stylized 3D with rounded shapes. Format: wide 16:9 image, 1920 × 1080. Do not add any text, letters, numbers, logos or watermarks.
+```
+
+### 46. Firefly Drone (Drone)
 
 File: `art/orig/firefly-drone.png` · Size: 1024 × 1024
 
@@ -367,7 +375,7 @@ File: `art/orig/firefly-drone.png` · Size: 1024 × 1024
 Create an image. Player drone Firefly: a glowing yellow firefly scout with two clear wings and a tiny wooden camera eye, hovering, playful and friendly. Style: smooth stylized 3D game asset with soft rounded shapes and clear details, soft hand-painted colors, cozy forest-fantasy mood, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out, soft studio lighting. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 46. Golden Beetle (Enemy)
+### 47. Golden Beetle (Enemy)
 
 File: `art/orig/golden-beetle.png` · Size: 1024 × 1024
 
@@ -375,7 +383,7 @@ File: `art/orig/golden-beetle.png` · Size: 1024 × 1024
 Create an image. Treasure enemy Golden Beetle: a shiny gold beetle packed with gems, sprinting away with a smug face. Style: smooth stylized 3D game asset with soft rounded shapes and clear details, soft hand-painted colors, cozy forest-fantasy mood, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out, soft studio lighting. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 47. Upgrade scaffolding (Prop)
+### 48. Upgrade scaffolding (Prop)
 
 File: `art/orig/upgrade-scaffolding.png` · Size: 1024 × 1024
 
@@ -383,7 +391,7 @@ File: `art/orig/upgrade-scaffolding.png` · Size: 1024 × 1024
 Create an image. Wooden scaffolding with vine ropes and a leaf flag wrapped around a tower that is being upgraded, tiny hammer sparks, cozy construction vibe. Style: smooth stylized 3D game asset with soft rounded shapes and clear details, soft hand-painted colors, cozy forest-fantasy mood, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out, soft studio lighting. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 48. Sky Crate (Pickup)
+### 49. Sky Crate (Pickup)
 
 File: `art/orig/sky-crate.png` · Size: 1024 × 1024
 
@@ -391,7 +399,7 @@ File: `art/orig/sky-crate.png` · Size: 1024 × 1024
 Create an image. A wooden supply crate with a leaf emblem floating down under a pale blue leaf parachute. Style: smooth stylized 3D game asset with soft rounded shapes and clear details, soft hand-painted colors, cozy forest-fantasy mood, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out, soft studio lighting. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 49. Event icons (Event)
+### 50. Event icons (Event)
 
 File: `art/orig/event-icons.png` · Size: 512 × 512
 
@@ -399,7 +407,7 @@ File: `art/orig/event-icons.png` · Size: 512 × 512
 Create an image. A set of nine round event badges in one image: gold coin rain, spore fog, sticky rain, stampede of lizards, golden beetle, falling crate, lightning spirits, red moon, blooming flowers. Matching style, evenly spaced on a grid. Style: smooth stylized 3D game asset with soft rounded shapes and clear details, soft hand-painted colors, cozy forest-fantasy mood, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out, soft studio lighting. Format: square 1:1 icon, 512 × 512. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 50. Skyroots ground (Stage)
+### 51. Skyroots ground (Stage)
 
 File: `art/orig/skyroots-ground.png` · Size: 1024 × 1024
 
@@ -761,7 +769,15 @@ File: `art/pinoy/fiesta-ground.png` · Size: 1024 × 1024
 Create an image. Seamless top-down ground texture for the Fiesta stage: town plaza grass with colorful banderitas shadows and a clay path. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 seamless tileable texture, 1024 × 1024, seen straight from above. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 45. Vlogger Drone (Drone)
+### 45. Walang Katapusang Bayarin key art (Key art)
+
+File: `art/pinoy/walang-katapusang-bayarin-key-art.png` · Size: 1920 × 1080
+
+```
+Create an image. Wide comedic key art for the endless mode: a small Filipino house at the end of a street at the end of the month, an endless line of walking bill envelopes, debt collectors in sunglasses and flying cockroaches stretching to the far horizon, an office worker with an ID lanyard and a call center agent with a headset bracing beside flip-flop and fishball-cart towers. Cinematic, colorful, smooth stylized 3D with rounded shapes, no real people, no logos. Format: wide 16:9 image, 1920 × 1080. Do not add any text, letters, numbers, logos or watermarks.
+```
+
+### 46. Vlogger Drone (Drone)
 
 File: `art/pinoy/vlogger-drone.png` · Size: 1024 × 1024
 
@@ -769,7 +785,7 @@ File: `art/pinoy/vlogger-drone.png` · Size: 1024 × 1024
 Create an image. Player drone: a small black FPV quadcopter with a red REC light and a tiny action camera, hovering, propellers blurred, playful vlogger vibe. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 46. Balikbayan Box (Enemy)
+### 47. Balikbayan Box (Enemy)
 
 File: `art/pinoy/balikbayan-box.png` · Size: 1024 × 1024
 
@@ -777,7 +793,7 @@ File: `art/pinoy/balikbayan-box.png` · Size: 1024 × 1024
 Create an image. Treasure enemy: a running brown balikbayan box with blue and red straps, stubby legs and a cheeky face, sprinting away. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 47. Bamboo scaffolding (Prop)
+### 48. Bamboo scaffolding (Prop)
 
 File: `art/pinoy/bamboo-scaffolding.png` · Size: 1024 × 1024
 
@@ -785,7 +801,7 @@ File: `art/pinoy/bamboo-scaffolding.png` · Size: 1024 × 1024
 Create an image. Bamboo (kawayan) scaffolding with a blue tarp and a yellow hard hat around a tower being upgraded, tiny hammer sparks, bayanihan construction vibe. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 48. Ayuda crate (Pickup)
+### 49. Ayuda crate (Pickup)
 
 File: `art/pinoy/ayuda-crate.png` · Size: 1024 × 1024
 
@@ -793,7 +809,7 @@ File: `art/pinoy/ayuda-crate.png` · Size: 1024 × 1024
 Create an image. A cardboard relief goods box tied with tape, floating down under a sunflower-yellow parachute. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 49. Event icons (Event)
+### 50. Event icons (Event)
 
 File: `art/pinoy/event-icons.png` · Size: 512 × 512
 
@@ -801,7 +817,7 @@ File: `art/pinoy/event-icons.png` · Size: 512 × 512
 Create an image. A set of nine round event badges in one image: falling peso coins for payday, a dark bulb for brownout, a rain cloud with flood, a crowd of delivery riders, a balikbayan box, a falling relief box, a lightning bolt, gossiping neighbors, fiesta banderitas. Matching style, evenly spaced on a grid. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 icon, 512 × 512. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 50. TUPAD key art (TUPAD)
+### 51. TUPAD key art (TUPAD)
 
 File: `art/pinoy/tupad-key-art.png` · Size: 1024 × 1024
 
@@ -809,7 +825,7 @@ File: `art/pinoy/tupad-key-art.png` · Size: 1024 × 1024
 Create an image. Comedic key art for a special TUPAD level: Filipino community workers in bright orange vests and wide hats sweeping a hot sunny barangay street while gossiping, a lazy relative of the barangay captain lounging on a white plastic chair with a phone on a reserved spot, flying fake “hiring” posters, and a giant angry clipboard list stomping down the street. Cinematic, colorful, smooth stylized 3D with rounded shapes, no real people, no logos, no readable text. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 51. TUPAD workers (TUPAD)
+### 52. TUPAD workers (TUPAD)
 
 File: `art/pinoy/tupad-workers.png` · Size: 1024 × 1024
 
@@ -817,7 +833,7 @@ File: `art/pinoy/tupad-workers.png` · Size: 1024 × 1024
 Create an image. Kuya Jun and Ate Joy as community cleanup workers in bright orange vests, wide-brimmed hats and gloves, holding walis tingting brooms, cheerful but sweaty under the sun. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 52. Pamangkin ni Kap (TUPAD)
+### 53. Pamangkin ni Kap (TUPAD)
 
 File: `art/pinoy/pamangkin-ni-kap.png` · Size: 1024 × 1024
 
@@ -825,7 +841,7 @@ File: `art/pinoy/pamangkin-ni-kap.png` · Size: 1024 × 1024
 Create an image. A lazy young man lounging on a white monobloc chair under a small red umbrella, scrolling his phone, next to a blank reserved sign, as a joke tower that barely helps. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 53. Fake Hiring Post (TUPAD)
+### 54. Fake Hiring Post (TUPAD)
 
 File: `art/pinoy/fake-hiring-post.png` · Size: 1024 × 1024
 
@@ -833,7 +849,7 @@ File: `art/pinoy/fake-hiring-post.png` · Size: 1024 × 1024
 Create an image. Flying enemy: an obviously fake paper hiring poster with too many exclamation marks and money symbols but no readable words, flapping paper wings, sneaky eyes. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 54. Ang Listahan (TUPAD)
+### 55. Ang Listahan (TUPAD)
 
 File: `art/pinoy/ang-listahan.png` · Size: 1024 × 1024
 
@@ -841,7 +857,7 @@ File: `art/pinoy/ang-listahan.png` · Size: 1024 × 1024
 Create an image. Boss enemy: a giant brown clipboard holding a long paper list, a blue pen tucked at the side, angry eyebrows, stomping on stubby legs. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 55. Kalat pickup (TUPAD)
+### 56. Kalat pickup (TUPAD)
 
 File: `art/pinoy/kalat-pickup.png` · Size: 1024 × 1024
 
@@ -849,7 +865,7 @@ File: `art/pinoy/kalat-pickup.png` · Size: 1024 × 1024
 Create an image. A small pile of street litter, a tied dark garbage bag with crumpled paper and a cardboard scrap, cleanup pickup item. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 56. Barangay hall (TUPAD)
+### 57. Barangay hall (TUPAD)
 
 File: `art/pinoy/barangay-hall.png` · Size: 1024 × 1024
 
@@ -857,7 +873,7 @@ File: `art/pinoy/barangay-hall.png` · Size: 1024 × 1024
 Create an image. A small Philippine barangay hall building with a flagpole, a blank tarpaulin banner and white plastic chairs outside. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 image, 1024 × 1024. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 57. TUPAD ground (Stage)
+### 58. TUPAD ground (Stage)
 
 File: `art/pinoy/tupad-ground.png` · Size: 1024 × 1024
 
@@ -865,7 +881,7 @@ File: `art/pinoy/tupad-ground.png` · Size: 1024 × 1024
 Create an image. Seamless top-down ground texture for the TUPAD stage: hot sunny barangay concrete street with scattered dry leaves and swept dust lines. Style: smooth stylized 3D game asset with toy-like rounded proportions and clear details, bright Filipino neighborhood colors (jeepney red, sunflower yellow, sky blue), warm afternoon light, light comedic tone, three-quarter top-down view, one subject centered on a plain light grey background so it is easy to cut out. Format: square 1:1 seamless tileable texture, 1024 × 1024, seen straight from above. Do not add any text, letters, numbers, logos or watermarks.
 ```
 
-### 58. Bagyo Season ground (Stage)
+### 59. Bagyo Season ground (Stage)
 
 File: `art/pinoy/bagyo-season-ground.png` · Size: 1024 × 1024
 

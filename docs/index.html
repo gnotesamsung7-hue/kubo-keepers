@@ -280,7 +280,7 @@ body[data-fx="off"] .ripple{ display:none; }
       <button class="btn alt" id="bSettings">Settings</button>
     </div>
     <div class="toggles"><span class="ver" id="tVer"></span></div>
-    <div class="keys">Keyboard: WASD or arrows to move, Space to build, Q to fly the drone, H for all controls. In the drone: move the mouse to look, click to fire.</div>
+    <div class="keys">Click to walk and build, or use WASD and Space, Q to fly the drone, H for all controls. In the drone: move the mouse to look, click to fire.</div>
   </div>
 </section>
 
@@ -445,7 +445,7 @@ body[data-fx="off"] .ripple{ display:none; }
 'use strict';
 /* ================= DATA ================= */
 const KEY='kubo-keepers-v1';
-const VERSION='1.1.0';
+const VERSION='1.2.0';
 const W=20, H=13;
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
@@ -522,7 +522,8 @@ const MODES={
     build:'Build', spot:'Empty grove',
     events:{payday:['Gold Rush','Coins rain down and every drop is worth double'],brownout:['Spore Fog','Towers fire at half speed'],rain:['Sticky Rain','Enemies slow down in the mud'],rush:['Stampede','A pack of lizards charges in'],treasure:['Golden Beetle','Catch it before it escapes, it’s full of gems'],ayuda:['Sky Crate','A supply crate is falling. Grab it!'],storm:['Thunder Spirits','Lightning strikes the creeps'],frenzy:['Moon Frenzy','Enemies move faster'],fiesta:['Wild Bloom','Towers fire twice as fast'],palakasan:['Favoritism!','Two towers were handed to the captain’s relatives'],scampost:['False Notices!','Fake job notices are flying in'],merienda:['Snack Break','Towers slow down, but coins are doubled']},
     escaped:'The Golden Beetle got away!', crateCoins:'Crate: +%d coins', crateGems:'Crate: +2 gems', crateUp:'Crate: free tower upgrade!',
-    tupadName:'Village Work Week', scamMsg:'A false notice tricked you out of %d coins!', reassigned:'Given to the captain’s relative!',
+    tupadName:'Village Work Week', endlessName:'Endless Wilds',
+    endlessDesc:'The creeps never stop. Every wave is a bit tougher, with a boss every 10th wave. How far can you go?', scamMsg:'A false notice tricked you out of %d coins!', reassigned:'Given to the captain’s relative!',
     helping:'Helping hands', upStart:'Upgrade started. Stand next to the tower to build it faster.',
     drone:'Firefly Drone', droneHaul:'Firefly haul: +%d coins', droneView:'Firefly view', boss:'Boss incoming!'
   },
@@ -545,7 +546,8 @@ const MODES={
     build:'Build', spot:'Bakanteng lote',
     events:{payday:['Sweldo Day!','Umuulan ng piso, doble lahat ng drops'],brownout:['Brownout!','Walang kuryente, mabagal ang towers'],rain:['Bagyo Alert','Baha sa kalsada, bumabagal ang kalaban'],rush:['Rush Hour!','Dagsa ng riders, bilisan!'],treasure:['Balikbayan Box!','Habulin! May bonus sa loob'],ayuda:['Ayuda Drop','May bumabagsak na ayuda, kunin mo!'],storm:['Kidlat!','Tinatamaan ng kidlat ang mga kalaban'],frenzy:['Tsismis Spread!','Bumilis ang lahat ng kalaban'],fiesta:['Fiesta Mode!','Doble bilis ng towers, may banderitas pa'],palakasan:['Palakasan!','Napunta sa kamag-anak ni Kap ang 2 tower slots'],scampost:['Fake Hiring Post!','“₱800/day online!” Peke ’yan, barilin bago ka ma-scam'],merienda:['Merienda at Chismis','Bumagal ang towers sa kwentuhan, pero doble ang piso']},
     escaped:'Nakatakas ang Balikbayan Box!', crateCoins:'Ayuda: +%d piso', crateGems:'Ayuda: +2 bonus', crateUp:'Ayuda: libreng tower upgrade!',
-    tupadName:'TUPAD: 10 Araw ng Serbisyo', scamMsg:'Na-scam ka! −%d piso. Peke ’yang hiring post, laging i-verify sa official DOLE page.', reassigned:'Na-reassign sa kamag-anak ni Kap!',
+    tupadName:'TUPAD: 10 Araw ng Serbisyo', endlessName:'Walang Katapusang Bayarin',
+    endlessDesc:'Hindi natatapos ang bayarin. Palakas nang palakas bawat wave, at may boss tuwing ika-10. Hanggang saan ka aabot?', scamMsg:'Na-scam ka! −%d piso. Peke ’yang hiring post, laging i-verify sa official DOLE page.', reassigned:'Na-reassign sa kamag-anak ni Kap!',
     helping:'Bayanihan', upStart:'Ginagawa na! Tumayo sa tabi ng tower para bumilis.',
     drone:'Vlogger Drone', droneHaul:'Donations from viewers: +%d piso', droneView:'LIVE', boss:'Boss incoming!'
   }
@@ -590,6 +592,7 @@ function levelCfg(key){
     if(n>=6) types.push('healer'); if(n>=9) types.push('shield');
     return {key,k,n,stage,inSt,seed:n*7919+101,diff:[1,1.28,1.6,1.85,2.1,2.4][stage]*(1+0.05*inSt),waves:6+Math.min(6,Math.floor(n/4)),types,boss:last||(n>=15&&n%3===0),mods:{},gemRate:0.07};
   }
+  if(k==='E') return {key,k,n:1,stage:1,inSt:0,seed:4242,diff:1,waves:2,types:[],boss:false,mods:{endless:1},gemRate:0.08,endless:true};
   if(k==='X') return {key,k,n:1,stage:7,inSt:0,seed:777,diff:2.2,waves:10,types:['grunt','swarm','swarm','runner','scam','tank','healer'],boss:true,bossType:'listahan',mods:{tupad:1},gemRate:0.09};
   if(k==='S'){
     const sp=[{types:['runner','runner','runner','grunt','flyer'],ability:'dash'},{types:['swarm','swarm','grunt','runner','flyer'],ability:'magnet',gemRate:0.14},{types:['tank','tank','grunt','swarm'],ability:'stomp'}][n-1];
@@ -602,6 +605,7 @@ function levelName(key,mode){
   const c=levelCfg(key), M=MODES[mode];
   if(c.k==='L') return M.stages[c.stage]+' '+(c.inSt+1);
   if(c.k==='X') return M.tupadName;
+  if(c.k==='E') return M.endlessName;
   if(c.k==='S') return M.specials[c.n-1];
   return M.trophies[c.n-1];
 }
@@ -609,7 +613,7 @@ function isUnlocked(key,mode){
   if(save.unlockAll) return true;
   const c=levelCfg(key), cl=save.cleared[mode];
   if(c.k==='L') return c.n===1 || !!cl['L'+(c.n-1)];
-  if(c.k==='X') return true;
+  if(c.k==='X'||c.k==='E') return true;
   if(c.k==='S') return !!cl['L'+(c.n*7)];
   return !!cl['L'+TROPHIES[c.n-1].base];
 }
@@ -686,6 +690,18 @@ function genWaves(cfg,rng){
   }
   return out;
 }
+// Endless: a new enemy type joins every few waves, a boss every 10th wave.
+const ENDLESS_UNLOCK=[[0,'grunt'],[2,'runner'],[3,'flyer'],[4,'swarm'],[6,'tank'],[8,'healer'],[11,'shield']];
+function endlessWave(w){
+  const types=ENDLESS_UNLOCK.filter(u=>w>=u[0]).map(u=>u[1]), ng=Math.min(3,1+Math.floor(w/3)), base=5+Math.floor(w*1.5), g=[];
+  for(let i=0;i<ng;i++){
+    const t=w===0?'grunt':types[Math.floor(Math.random()*types.length)];
+    const mult=t==='swarm'?2.2:t==='tank'?0.4:t==='healer'?0.3:t==='shield'?0.35:1;
+    g.push({t,c:Math.max(2,Math.round(base/ng*mult)),gap:t==='swarm'?0.35:t==='tank'?1.6:t==='runner'?0.55:(t==='healer'||t==='shield')?1.1:0.8});
+  }
+  if(w%10===9) g.push({t:'boss',c:1+Math.floor(w/30),gap:1.5});
+  return g;
+}
 function mkPlayer(i,map,abil){
   return {x:map.hut.x-1.6, z:map.hut.z+(i?0.8:-0.8), ry:-Math.PI/2, moving:0, dashT:0, dashCd:0, ddx:0, ddz:0, stompCd:0, abil:abil||{}, drone:null, droneCd:0, dk:0};
 }
@@ -693,7 +709,7 @@ function newGame(key,mode,coop,guestAbil){
   const cfg=levelCfg(key), map=genMap(cfg.seed), rng=mulberry32(cfg.seed^0x9e3779);
   const players=[mkPlayer(0,map,save.abilities)];
   if(coop) players.push(mkPlayer(1,map,guestAbil));
-  S={key,mode,cfg,map,coins:170+35*Math.min(cfg.stage,5),kids:10,kidsMax:10,wave:0,waves:genWaves(cfg,rng),nextIn:15,spawning:false,spawnQ:[],spawnT:0,
+  S={key,mode,cfg,map,coins:170+35*Math.min(cfg.stage,5),kids:10,kidsMax:10,wave:0,waves:cfg.endless?[endlessWave(0),endlessWave(1)]:genWaves(cfg,rng),nextIn:15,spawning:false,spawnQ:[],spawnT:0,
      enemies:[],emap:new Map(),proj:[],drops:[],fx:[],netFx:[],players,status:'play',time:0,idc:1,evCur:null,evNext:26+Math.random()*10,trashT:3,swept:0,together:false,lastEvBad:false,extraQ:[],stormT:0,combo:0,lastKill:-9,clearedWave:0,seen:{},
      spots:map.spots.map(s=>({x:s.x,z:s.z,t:null,l:0,cd:0,aim:0,inv:0,up:null,off:0,kat:0}))};
   if(cfg.mods.tupad){ const r=mulberry32(cfg.seed+5), idx=S.spots.map((_,i)=>i).sort(()=>r()-0.5).slice(0,3); idx.forEach(i=>{ const sp=S.spots[i]; sp.t='kap'; sp.l=1; }); }
@@ -705,7 +721,8 @@ function towerCount(){ return S.spots.filter(s=>s.t&&s.t!=='kap').length; }
 function startWave(){
   const g=S.waves[S.wave]; S.spawnQ=[];
   for(const grp of g) for(let i=0;i<grp.c;i++) S.spawnQ.push({t:grp.t,gap:grp.gap});
-  S.wave++; S.spawning=true; S.spawnT=0; S.fx.push({k:'wave',n:S.wave,of:S.waves.length});
+  S.wave++; S.spawning=true; S.spawnT=0; S.fx.push({k:'wave',n:S.wave,of:S.cfg.endless?0:S.waves.length});
+  if(S.cfg.endless&&S.waves.length<=S.wave+1) S.waves.push(endlessWave(S.waves.length));
 }
 function evOn(id){ return !!(S.evCur && S.evCur.t>0 && S.evCur.id===id); }
 
@@ -804,7 +821,7 @@ function supportPulse(e,dt){
   if(n) S.fx.push({k:'heal',x:r2(e.x),z:r2(e.z)});
 }
 function spawnEnemy(t){
-  const d=ENEMIES[t], hp=d.hp*S.cfg.diff*(1+0.07*Math.max(0,S.wave-1)), m=S.map;
+  const d=ENEMIES[t], hp=d.hp*S.cfg.diff*(S.cfg.endless?Math.pow(1.08,Math.max(0,S.wave-1)):(1+0.07*Math.max(0,S.wave-1))), m=S.map;
   if(d.big) S.fx.push({k:'boss',t});
   else if(d.support&&!S.seen[t]) S.fx.push({k:'newfoe',t});
   S.seen[t]=1;
@@ -831,7 +848,7 @@ function kill(e,pid){
   if(S.time-S.lastKill<1.6) S.combo++; else S.combo=1;
   S.lastKill=S.time;
   if(S.combo>=10 && S.combo%10===0){ S.coins+=S.combo; S.fx.push({k:'combo',n:S.combo,b:S.combo}); }
-  S.drops.push({id:S.idc++,k:'c',v:Math.round(d.coin*(0.5+0.6*S.cfg.diff)*(evOn('payday')||evOn('merienda')?2:1)),x:e.x,z:e.z,ttl:12});
+  S.drops.push({id:S.idc++,k:'c',v:Math.round(d.coin*(0.5+0.6*S.cfg.diff)*(evOn('payday')||evOn('merienda')?2:1)*(S.cfg.endless?Math.pow(1.04,Math.max(0,S.wave-1)):1)),x:e.x,z:e.z,ttl:12});
   const gems=d.gems||(Math.random()<S.cfg.gemRate?1:0);
   for(let i=0;i<gems;i++) S.drops.push({id:S.idc++,k:'g',v:1,x:e.x+(Math.random()-0.5)*0.6,z:e.z+(Math.random()-0.5)*0.6,ttl:20});
   S.fx.push({k:'die',x:e.x,z:e.z,t:ETYPES.indexOf(e.t),air:e.air});
@@ -859,7 +876,15 @@ function endGame(status){
   const stars=status==='win'?(S.kids===S.kidsMax?3:S.kids>=6?2:1):0;
   S.stars=stars;
   if(status==='win') recordWin(S.key,S.mode,stars);
+  if(S.cfg.endless) S.endInfo=recordEndless(S.mode,S.wave);
   S.fx.push({k:'end',status,stars});
+}
+// Endless score = the wave reached. 1 gem for every 5 waves.
+function recordEndless(mode,wave){
+  save.endless=save.endless||{}; const best=save.endless[mode]||0;
+  const info={wave,best:Math.max(best,wave),newBest:wave>best,gems:Math.floor(wave/5)};
+  save.endless[mode]=info.best; save.gems+=info.gems; persist();
+  return info;
 }
 function recordWin(key,mode,stars){
   const cl=save.cleared[mode], first=!cl[key];
@@ -1062,7 +1087,7 @@ function collect(d){
 }
 const r2=v=>Math.round(v*100)/100;
 function snapCore(fx){
-  return {t:'s',c:S.coins,g:save.gems,k:S.kids,km:S.kidsMax,w:S.wave,nw:S.waves.length,ni:S.spawning?-1:Math.max(0,Math.ceil(S.nextIn)),st:S.status,
+  return {t:'s',c:S.coins,g:save.gems,k:S.kids,km:S.kidsMax,w:S.wave,nw:S.cfg.endless?0:S.waves.length,ni:S.spawning?-1:Math.max(0,Math.ceil(S.nextIn)),st:S.status,
     e:S.enemies.map(e=>[e.id,ETYPES.indexOf(e.t),r2(e.x),r2(e.z),Math.max(1,Math.round(e.hp/e.max*100)),e.stun>0?1:0,e.slow>0?1:0,
       (e.guardUntil>S.time?1:0)|(e.bshield>0?2:0)|(e.move==='charge'&&e.moveT>0?4:0)|(e.mode===8?8:0)]),
     sp:S.spots.map(s=>s.t?[TALL.indexOf(s.t),s.l,r2(s.aim),s.up?Math.min(99,Math.floor(s.up.p/UPG_TIME*100)):-1,s.up?s.up.boost:0,s.off>0?1:0,s.kat||0]:0),
@@ -1536,6 +1561,7 @@ function handleFx(list){
     else if(f.k==='zap'){ zap(f.pts,R.mode==='pinoy'?0xFFC93C:0xC58BFF); if(R.mode==='pinoy') snd(523+Math.random()*300,0.12,'sine',0.04,'zap'); else snd(880,0.05,'sawtooth',0.03,'zap'); }
     else if(f.k==='boom'){ ring(f.x,f.z,f.r,0xffffff); puff(f.x,0.3,f.z,'#9AA0AD',5,1.5); snd(90,0.15,'sawtooth',0.06,'boom'); }
     else if(f.k==='kid'){ R.shake=0.4; toast(Mo.lost); sfx('kid'); const k=R.kids[f.n]; if(k) puff(k.position.x,0.3,k.position.z,R.mode==='pinoy'?'#F7A1B8':'#8BCF5A',10); }
+    else if(f.k==='wave'&&!f.of){ toast('Wave '+f.n+(f.n%10===0?', boss wave!':'')); sfx('wave'); }
     else if(f.k==='wave'){ toast(R.tupad?'Araw '+f.n+' ng TUPAD'+(f.n===f.of?', huling araw na!':''):'Wave '+f.n+' of '+f.of+(f.n===f.of?', the last one!':'')); sfx('wave'); }
     else if(f.k==='build'){ puff(f.x,0.5,f.z,'#F2B134',8); sfx(f.up?'upgrade':'build'); }
     else if(f.k==='sell'){ puff(f.x,0.5,f.z,'#9AA0AD',6); snd(330,0.1,'triangle',0.05); }
@@ -1776,7 +1802,7 @@ function openLevels(){
 function renderLevels(){
   const M=MODES[App.mode];
   $('lvCoop').innerHTML=Net.connected&&Net.role==='host'?'<p><span class="coopflag">Co-op with your partner</span></p>':'';
-  const tabs=[['main','Main game'],['encore','Encore pack'],['special','Special stages'],['trophy','Trophy challenges'],['tupad','TUPAD']];
+  const tabs=[['main','Main game'],['encore','Encore pack'],['special','Special stages'],['trophy','Trophy challenges'],['tupad','TUPAD'],['endless','Endless']];
   $('lvTabs').innerHTML=tabs.map(([k,l])=>`<button data-k="${k}" aria-pressed="${App.tab===k}">${l}</button>`).join('');
   $('lvTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ App.tab=b.dataset.k; renderLevels(); });
   const cl=save.cleared[App.mode], tro=save.trophies[App.mode];
@@ -1792,6 +1818,10 @@ function renderLevels(){
       h+='</div>';
     }
     if(App.tab==='encore') h='<p class="lead">Fifteen extra levels. Clear the main game first, or turn on Unlock all levels.</p>'+h;
+  } else if(App.tab==='endless'){
+    const best=(save.endless||{})[App.mode]||0;
+    h+=`<div class="rcard" style="align-items:flex-start"><span class="sw" style="background:var(--a1)"></span><div><b>${M.endlessName}</b><p>${M.endlessDesc}</p><p>You get 1 gem for every 5 waves you reach.</p></div></div>
+      <div class="lvgrid"><button class="lv" data-key="E1"><b>∞</b><small>${best?'Best: wave '+best:'No record yet'}</small><span class="st"></span></button></div>`;
   } else if(App.tab==='tupad'){
     if(App.mode==='pinoy'){
       const st=cl['X1']||0;
@@ -1850,7 +1880,7 @@ function startLevel(key){
   newGame(key,App.mode,coop,App.guestAbil);
   S.research=Object.assign({},save.research);
   buildLevel(S.map,App.mode,S.cfg.stage);
-  App.state='game'; App.paused=false; App.fpv=false; show('hud'); setupHud();
+  App.state='game'; App.paused=false; App.fpv=false; App.walk=null; show('hud'); setupHud();
   R.look.set(S.players[0].x,0,S.players[0].z);
   if(S.cfg.mods.tupad){ banner('TUPAD: 10 Araw','Linisin ang barangay, bantayan ang ipon',1); setTimeout(()=>{ if(S&&S.key===key) toast('Paalala: Huwag maniwala sa pekeng “online hiring” posts. I-verify sa official DOLE page.'); },2600); }
   else toast(levelName(key,App.mode)+': build towers before wave 1');
@@ -1862,7 +1892,7 @@ function guestStart(key,mode){
   const cfg=levelCfg(key); G2.map=genMap(cfg.seed); G2.snap=null; G2.fxQ=[]; G2.ended=false;
   G2.me=mkPlayer(1,G2.map,save.abilities);
   buildLevel(G2.map,mode,cfg.stage);
-  App.state='game'; App.paused=false; App.fpv=false; show('hud'); setupHud(); $('modal').classList.remove('on');
+  App.state='game'; App.paused=false; App.fpv=false; App.walk=null; show('hud'); setupHud(); $('modal').classList.remove('on');
   R.look.set(G2.me.x,0,G2.me.z);
   toast(levelName(key,mode)+' with the host'); sfx('start');
 }
@@ -1876,7 +1906,7 @@ function setupHud(){
   if(f){ $('bAct').textContent='Fire'; closeSheet(); }
   const K=(k,t,id)=>`<span${id?' id="'+id+'"':''}><kbd>${k}</kbd>${t}</span>`;
   $('keybar').innerHTML=f?K('Mouse','Look')+K('Click','Fire')+K('W/S','Fly')+K('A/D','Sideways')+K('R/F','Up/down')+K('Shift','Boost')+K('Q','Land','kDrone')
-    :K('WASD','Move')+K('Space','Build')+K('Q',M.drone.split(' ')[0]+' drone','kDrone')+(ab.dash?K('Shift',M.abil.dash):'')+(ab.stomp?K('F',M.abil.stomp):'')+K('N','Next wave')+K('Wheel','Zoom')+K('H','Help')+K('Esc','Menu');
+    :K('Click','Walk / build')+K('WASD','Move')+K('Space','Build')+K('Q',M.drone.split(' ')[0]+' drone','kDrone')+(ab.dash?K('Shift',M.abil.dash):'')+(ab.stomp?K('F',M.abil.stomp):'')+K('N','Next wave')+K('Wheel','Zoom')+K('H','Help')+K('Esc','Menu');
   $('hNext').style.display=''; hudCache={};
 }
 let hudCache={};
@@ -1884,10 +1914,10 @@ function setTxt(id,v){ if(hudCache[id]!==v){ hudCache[id]=v; const el=$(id); if(
 function updateHud(sn){
   const M=MODES[App.mode];
   setTxt('hCoins',String(sn.c)); setTxt('hGems',String(sn.g)); setTxt('hKids',sn.k+'/'+sn.km);
-  setTxt('hWave',R.tupad?'Araw '+sn.w+' ng '+sn.nw:'Wave '+sn.w+' of '+sn.nw);
+  setTxt('hWave',sn.nw===0?'Wave '+sn.w+' · Best '+(((save.endless||{})[App.mode])||0):R.tupad?'Araw '+sn.w+' ng '+sn.nw:'Wave '+sn.w+' of '+sn.nw);
   const ktt=sn.kt?'Nagtupad kayo! +10%':''; if(hudCache.kt!==ktt){ hudCache.kt=ktt; $('hKat').hidden=!ktt; $('hKat').textContent=ktt; }
   const nx=$('hNext');
-  if(sn.ni>=0 && sn.w<sn.nw){ nx.style.display=''; const t=sn.w===0?'Start in '+sn.ni+'s':'Next in '+sn.ni+'s, send now'; if(hudCache.nx!==t){ hudCache.nx=t; nx.textContent=t; } }
+  if(sn.ni>=0 && (sn.nw===0||sn.w<sn.nw)){ nx.style.display=''; const t=sn.w===0?'Start in '+sn.ni+'s':'Next in '+sn.ni+'s, send now'; if(hudCache.nx!==t){ hudCache.nx=t; nx.textContent=t; } }
   else if(hudCache.nx!==''){ hudCache.nx=''; nx.style.display='none'; }
   const evc=$('hEvent');
   if(sn.ev){ const ev=EVENTS[sn.ev[0]], t=M.events[ev.id][0]+' '+sn.ev[1]+'s'; if(hudCache.ev!==t){ hudCache.ev=t; evc.hidden=false; evc.textContent=t; evc.className='chip '+(ev.good?'good':'bad'); } }
@@ -1927,7 +1957,7 @@ function toggleDrone(){
   if(p.drone){ landDrone(p); return; }
   if(p.droneCd>0){ toast('Drone charging, '+Math.ceil(p.droneCd)+'s left'); return; }
   p.drone={x:p.x,y:1.6,z:p.z,yaw:p.ry,batt:DRONE_BATT};
-  App.fpv=true; App.roll=0; App.fireCd=0; setupHud();
+  App.fpv=true; App.roll=0; App.fireCd=0; App.walk=null; walkMark.visible=false; hoverMark.visible=false; setupHud();
   if(DESK&&cv.requestPointerLock) try{ cv.requestPointerLock(); }catch(err){} snd(520,0.1,'square',0.05); setTimeout(()=>snd(780,0.14,'square',0.05),90);
 }
 function landDrone(p){
@@ -1952,6 +1982,40 @@ function localTracer(d){
   zap([[d.x,d.y-0.15,d.z],r.end],App.mode==='pinoy'?0xFF5A5A:0xFFE680); if(r.hit) puff(r.end[0],r.end[1],r.end[2],'#ffffff',2,1.5);
   snd(App.mode==='pinoy'?1400:1100,0.04,'square',0.025,'shot');
 }
+// Desktop: click the ground to walk there; click a build spot or tower to walk to it and open the tower menu.
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), gplane=new THREE.Plane(new THREE.Vector3(0,1,0),0), hitP=new THREE.Vector3();
+function groundAt(cx,cy){ const r=cv.getBoundingClientRect(); ndc.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1); ray.setFromCamera(ndc,cam); return ray.ray.intersectPlane(gplane,hitP)?{x:hitP.x,z:hitP.z}:null; }
+function spotAt(x,z){ const m=curMap(); if(!m) return -1; let best=-1,bd=0.75; m.spots.forEach((s,i)=>{ const d=Math.hypot(s.x-x,s.z-z); if(d<bd){ bd=d; best=i; } }); return best; }
+const walkMark=new THREE.Mesh(new THREE.RingGeometry(0.28,0.4,32),new THREE.MeshBasicMaterial({color:0xF2B134,transparent:true,opacity:0.9,side:THREE.DoubleSide,depthWrite:false}));
+walkMark.rotation.x=-Math.PI/2; walkMark.position.y=0.07; walkMark.visible=false; fxRoot.add(walkMark);
+const hoverMark=new THREE.Mesh(new THREE.RingGeometry(0.5,0.6,32),new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:0.7,side:THREE.DoubleSide,depthWrite:false}));
+hoverMark.rotation.x=-Math.PI/2; hoverMark.position.y=0.06; hoverMark.visible=false; fxRoot.add(hoverMark);
+App.walk=null; App.hoverSpot=-1;
+function openSpotMenu(i){ App.sheet={spot:i}; renderSheet(App.view); }
+cv.addEventListener('pointerdown',e=>{
+  if(!DESK||e.button!==0||App.state!=='game'||App.paused||App.fpv) return;
+  const me=localPlayer(), g=groundAt(e.clientX,e.clientY); if(!me||!g) return;
+  const si=spotAt(g.x,g.z);
+  if(si>=0){ const s=curMap().spots[si], d=Math.hypot(me.x-s.x,me.z-s.z);
+    if(d<1.1){ App.walk=null; walkMark.visible=false; openSpotMenu(si); return; }
+    App.walk={x:s.x+(me.x-s.x)/d*0.75,z:s.z+(me.z-s.z)/d*0.75,spot:si}; }
+  else { closeSheet(); App.walk={x:Math.max(-W/2,Math.min(W/2,g.x)),z:Math.max(-H/2,Math.min(H/2,g.z)),spot:-1}; }
+  walkMark.position.x=App.walk.x; walkMark.position.z=App.walk.z; walkMark.visible=true; walkMark.scale.setScalar(1.6);
+});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointermove',e=>{
+  if(!DESK||App.state!=='game'||App.fpv){ App.hoverSpot=-1; hoverMark.visible=false; return; }
+  const g=groundAt(e.clientX,e.clientY); App.hoverSpot=g?spotAt(g.x,g.z):-1;
+  hoverMark.visible=App.hoverSpot>=0; if(hoverMark.visible){ const s=curMap().spots[App.hoverSpot]; hoverMark.position.x=s.x; hoverMark.position.z=s.z; }
+});
+cv.addEventListener('pointerleave',()=>{ App.hoverSpot=-1; hoverMark.visible=false; });
+function walkStep(p,mv){
+  if(!App.walk) return mv;
+  if(mv.mx||mv.mz){ App.walk=null; walkMark.visible=false; return mv; }      // keys take over
+  const dx=App.walk.x-p.x, dz=App.walk.z-p.z, d=Math.hypot(dx,dz);
+  if(d<0.12){ const si=App.walk.spot; App.walk=null; walkMark.visible=false; if(si>=0&&!App.sheet) openSpotMenu(si); return mv; }
+  const k=Math.min(1,d/0.35); return {mx:dx/d*k,mz:dz/d*k};
+}
 function ownerTick(p,dt){
   p.droneCd=Math.max(0,(p.droneCd||0)-dt);
   const mv=readMove();
@@ -1960,8 +2024,9 @@ function ownerTick(p,dt){
     App.fireCd=(App.fireCd||0)-dt;
     if((inp.fire||keys.has('Space')) && App.fireCd<=0){ App.fireCd=0.16; sendCmd({c:'fire'}); if(Net.role==='guest') localTracer(p.drone); }
     if(p.drone.batt<=0){ toast('Battery empty. Drone landed.'); landDrone(p); }
-  } else movePlayer(p,{mx:mv.mx,mz:mv.mz,dash:inp.dashQ},dt,save.abilities);
+  } else { const w=walkStep(p,mv); movePlayer(p,{mx:w.mx,mz:w.mz,dash:inp.dashQ},dt,save.abilities); }
   inp.dashQ=false;
+  if(walkMark.visible){ const sc=walkMark.scale.x; walkMark.scale.setScalar(sc>1?Math.max(1,sc-dt*3):1); }
 }
 function pressAction(){
   if(App.state!=='game'||App.paused||App.fpv) return;
@@ -2018,6 +2083,11 @@ function onEnd(status,stars){
       const sw=(App.view&&App.view.sw)||0;
       h=win?`<h2>Tapos ang 10 araw!</h2><p style="text-align:left;line-height:1.5">Kalat na nalinis: <b>${sw} piraso</b> (₱2 bawat isa)<br>Bawas pamasahe, merienda at utang sa tindahan.<br>Natira: <b>₱${Math.max(0,sw*2-37)}</b> lang, pero buo ang ipon!<br><small>Ang 3 pamangkin ni Kap: walang nalinis, pero sila ang unang nasahuran.</small></p>`
              :`<h2>Ubos ang ipon</h2><p>Sabi ni Kap, sa susunod na batch ka na lang daw.</p>`;
+    }
+    if(levelCfg(App.levelKey).endless){
+      const w=(App.view&&App.view.w)||0;
+      const ei=(Net.role==='guest'?recordEndless(App.mode,w):(S&&S.endInfo))||{wave:w,best:w,newBest:false,gems:0};
+      h=`<h2>${M.endlessName}</h2><p>You reached <b>wave ${ei.wave}</b>.</p><p>${ei.newBest?'New best!':'Best: wave '+ei.best}</p>${ei.gems?`<p>+${ei.gems} ${M.gems.toLowerCase()}</p>`:''}`;
     }
     if(win) h+=`<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`;
     if(win&&Net.role==='guest') recordWin(App.levelKey,App.mode,stars);
@@ -2080,7 +2150,7 @@ cv.addEventListener('mousedown',e=>{ if(!App.fpv||e.button!==0) return; if(DESK&
 addEventListener('mouseup',e=>{ if(e.button===0&&App.fpv) inp.fire=false; });
 function showHelp(){
   if(App.state==='game'&&Net.role==='solo') App.paused=true;
-  const rows=DESK?[['WASD / arrows','Walk'],['Space or E','Build here, or open the tower menu'],['1 to 6','Pick a tower in the menu'],['Q','Fly the drone, or land it'],['Mouse','Turn the drone'],['Click or Space','Fire from the drone'],['W / S','Drone forward and back'],['A / D','Drone sideways'],['R / F','Drone up and down'],['Shift','Dash (drone: boost)'],['F','Stomp'],['N','Send the next wave now'],['Mouse wheel','Zoom in and out'],['Esc','Pause menu'],['H','This help']]
+  const rows=DESK?[['Click the ground','Walk there'],['Click a spot or tower','Walk to it and open the tower menu'],['WASD / arrows','Walk'],['Space or E','Build here, or open the tower menu'],['1 to 6','Pick a tower in the menu'],['Q','Fly the drone, or land it'],['Mouse','Turn the drone'],['Click or Space','Fire from the drone'],['W / S','Drone forward and back'],['A / D','Drone sideways'],['R / F','Drone up and down'],['Shift','Dash (drone: boost)'],['F','Stomp'],['N','Send the next wave now'],['Mouse wheel','Zoom in and out'],['Esc','Pause menu'],['H','This help']]
     :[['Left side','Drag to walk'],['Build','Build here, or open the tower menu'],['Drone','Fly the drone, or land it'],['Fire','Shoot from the drone'],['Up / Down','Drone height'],['Dash, Stomp','Your special moves'],['Next in…','Send the next wave now'],['Menu','Pause']];
   $('modalBox').innerHTML=`<h2>Controls</h2><div class="helpgrid">${rows.map(r=>`<b>${r[0]}</b><span>${r[1]}</span>`).join('')}</div><div class="col"><button class="btn" id="hClose">Got it</button></div>`;
   $('modal').classList.add('on'); $('hClose').onclick=()=>{ $('modal').classList.remove('on'); App.paused=false; };
@@ -2280,6 +2350,7 @@ const ART={
     ['Stage','Frostpeak ground','Seamless top-down ground texture for the Frostpeak stage: snow with a blue-grey stone path.'],
     ['Stage','Sunken Isles ground','Seamless top-down ground texture for the Sunken Isles stage: teal grass on islets with a pale sand path.'],
     ['Stage','Glowcaves ground','Seamless top-down ground texture for the Glowcaves stage: dark violet cave floor with glowing mushrooms and a purple stone path.'],
+    ['Key art','Endless Wilds key art','Wide key art for the endless mode of a cozy co-op 3D tower defense game: a small round thatched hut on a glowing hill at dusk, an endless winding path of cute creeps stretching to the far horizon, two small forest guardians standing ready beside their towers, warm lantern light against a deep blue sky. Cinematic, colorful, smooth stylized 3D with rounded shapes.'],
     ['Drone','Firefly Drone','Player drone Firefly: a glowing yellow firefly scout with two clear wings and a tiny wooden camera eye, hovering, playful and friendly.'],
     ['Enemy','Golden Beetle','Treasure enemy Golden Beetle: a shiny gold beetle packed with gems, sprinting away with a smug face.'],
     ['Prop','Upgrade scaffolding','Wooden scaffolding with vine ropes and a leaf flag wrapped around a tower that is being upgraded, tiny hammer sparks, cozy construction vibe.'],
@@ -2319,6 +2390,7 @@ const ART={
     ['Stage','Disyembre Rush ground','Seamless top-down ground texture for the Disyembre Rush stage: night street with parol light reflections and Christmas light glows.'],
     ['Stage','Biyahe Pauwi ground','Seamless top-down ground texture for the Biyahe Pauwi stage: green rice paddies with a brown dirt road.'],
     ['Stage','Fiesta ground','Seamless top-down ground texture for the Fiesta stage: town plaza grass with colorful banderitas shadows and a clay path.'],
+    ['Key art','Walang Katapusang Bayarin key art','Wide comedic key art for the endless mode: a small Filipino house at the end of a street at the end of the month, an endless line of walking bill envelopes, debt collectors in sunglasses and flying cockroaches stretching to the far horizon, an office worker with an ID lanyard and a call center agent with a headset bracing beside flip-flop and fishball-cart towers. Cinematic, colorful, smooth stylized 3D with rounded shapes, no real people, no logos.'],
     ['Drone','Vlogger Drone','Player drone: a small black FPV quadcopter with a red REC light and a tiny action camera, hovering, propellers blurred, playful vlogger vibe.'],
     ['Enemy','Balikbayan Box','Treasure enemy: a running brown balikbayan box with blue and red straps, stubby legs and a cheeky face, sprinting away.'],
     ['Prop','Bamboo scaffolding','Bamboo (kawayan) scaffolding with a blue tarp and a yellow hard hat around a tower being upgraded, tiny hammer sparks, bayanihan construction vibe.'],
@@ -2403,7 +2475,7 @@ function runBoot(){
   const c=$('cur'), dots=[...document.querySelectorAll('#trail i')], tp=dots.map(()=>({x:-99,y:-99})); let mx=-99,my=-99,lastOver=null;
   if(DESK){
     addEventListener('pointermove',e=>{ mx=e.clientX; my=e.clientY; const t=e.target, over=t.closest&&t.closest('button,.lv,.tbtn,a,label,input[type=range],input[type=checkbox]');
-      c.classList.toggle('lock',!!over); c.classList.toggle('hide',!!(t.closest&&t.closest('input[type=text],textarea,#lanIpIn'))||!!document.pointerLockElement);
+      c.classList.toggle('lock',!!over||App.hoverSpot>=0); c.classList.toggle('hide',!!(t.closest&&t.closest('input[type=text],textarea,#lanIpIn'))||!!document.pointerLockElement);
       if(over&&over!==lastOver&&fxLevel()!=='off') snd(1800,0.015,'square',0.012,'hover'); lastOver=over; });
     (function loopC(){ requestAnimationFrame(loopC); c.style.transform=`translate(${mx}px,${my}px)`;
       if(document.body.dataset.fx==='full') tp.forEach((p,i)=>{ const g=i?tp[i-1]:{x:mx,y:my}; p.x+=(g.x-p.x)*0.35; p.y+=(g.y-p.y)*0.35; dots[i].style.transform=`translate(${p.x}px,${p.y}px)`; }); })();
